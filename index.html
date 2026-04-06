@@ -1,0 +1,1068 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parth Kudekar | Portfolio</title>
+  <style>
+    :root {
+      --bg-top: #0b1024;
+      --bg-mid: #0e1d3b;
+      --bg-bottom: #0a1329;
+      --bg-radial-a: #2d5f8d;
+      --bg-radial-b: #2f9ec5;
+      --panel: rgba(17, 31, 60, 0.76);
+      --panel-line: rgba(136, 241, 255, 0.26);
+      --surface: rgba(14, 22, 48, 0.82);
+      --surface-soft: rgba(10, 28, 48, 0.72);
+      --chip-bg: rgba(255, 255, 255, 0.06);
+      --header-bg: rgba(7, 14, 31, 0.64);
+      --input-bg: rgba(14, 34, 58, 0.86);
+      --input-line: rgba(167, 226, 255, 0.24);
+      --text: #eef7ff;
+      --muted: #b6cbe0;
+      --nav-text: #e9f4ff;
+      --stat-title: #f4fcff;
+      --stat-body: #d2e8f6;
+      --cyan: #66f1ff;
+      --cyan-strong: #2de2ff;
+      --radius: 22px;
+    }
+
+    :root[data-theme="light"] {
+      --bg-top: #eaf5ff;
+      --bg-mid: #d8efff;
+      --bg-bottom: #cde8ff;
+      --bg-radial-a: #9fd8ff;
+      --bg-radial-b: #bdefff;
+      --panel: rgba(241, 248, 255, 0.86);
+      --panel-line: rgba(37, 102, 150, 0.25);
+      --surface: rgba(241, 248, 255, 0.9);
+      --surface-soft: rgba(231, 243, 255, 0.92);
+      --chip-bg: rgba(255, 255, 255, 0.9);
+      --header-bg: rgba(232, 244, 255, 0.82);
+      --input-bg: rgba(255, 255, 255, 0.95);
+      --input-line: rgba(43, 107, 153, 0.28);
+      --text: #10273e;
+      --muted: #35597b;
+      --nav-text: #133e5f;
+      --stat-title: #153b5c;
+      --stat-body: #2d4f70;
+      --cyan: #007f9e;
+      --cyan-strong: #00698a;
+    }
+
+    :root[data-theme="light"] .lang-item {
+      background: linear-gradient(135deg, rgba(24, 66, 107, 0.92), rgba(12, 41, 72, 0.95));
+      border-color: rgba(145, 211, 245, 0.45);
+    }
+
+    :root[data-theme="light"] .lang-item span {
+      color: #f4fbff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Poppins", "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 20% -10%, var(--bg-radial-a) 0%, transparent 40%),
+        radial-gradient(circle at 80% 10%, var(--bg-radial-b) 0%, transparent 34%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 45%, var(--bg-bottom) 100%);
+      overflow-x: hidden;
+      transition: background .25s ease, color .25s ease;
+    }
+
+    .wrap {
+      width: min(1140px, 92vw);
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(8px);
+      background: var(--header-bg);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .nav {
+      min-height: 72px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand {
+      font-weight: 700;
+      letter-spacing: .4px;
+    }
+
+    .brand span {
+      color: var(--cyan);
+    }
+
+    .links {
+      display: flex;
+      list-style: none;
+      gap: 22px;
+    }
+
+    .links a {
+      text-decoration: none;
+      color: var(--nav-text);
+      font-size: 0.9rem;
+      opacity: 0.95;
+    }
+
+    .links a:hover,
+    .links a.active {
+      color: var(--cyan);
+      opacity: 1;
+    }
+
+    .chip {
+      border: 1px solid var(--panel-line);
+      border-radius: 999px;
+      padding: 10px 18px;
+      background: var(--chip-bg);
+      color: var(--nav-text);
+      text-decoration: none;
+      font-size: 0.86rem;
+    }
+
+    .theme-toggle {
+      border: 1px solid var(--panel-line);
+      border-radius: 999px;
+      padding: 10px 14px;
+      background: var(--chip-bg);
+      color: var(--text);
+      font-size: .86rem;
+      cursor: pointer;
+    }
+
+    .hero {
+      min-height: 78vh;
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      text-align: center;
+      padding: 68px 0 28px;
+      position: relative;
+      isolation: isolate;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: min(860px, 96%);
+      height: 240px;
+      bottom: 64px;
+      background: radial-gradient(circle at 50% 0%, rgba(108, 245, 255, 0.52), transparent 72%);
+      filter: blur(18px);
+      z-index: -1;
+    }
+
+    .hero small {
+      letter-spacing: 1.4px;
+      font-size: .78rem;
+      color: #c8ebff;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      margin-top: 12px;
+      font-size: clamp(2.2rem, 7vw, 6rem);
+      line-height: 0.95;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      text-shadow: 0 0 28px rgba(53, 220, 255, 0.2);
+    }
+
+    .hero p {
+      margin-top: 16px;
+      max-width: 760px;
+      line-height: 1.65;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    .hero-value {
+      margin-top: 10px;
+      font-size: clamp(1rem, 2.2vw, 1.3rem);
+      font-weight: 700;
+      color: var(--text);
+      max-width: 860px;
+      line-height: 1.4;
+    }
+
+    .hero-actions {
+      margin-top: 24px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn {
+      border: 1px solid var(--panel-line);
+      border-radius: 999px;
+      padding: 12px 24px;
+      color: #000000;
+      text-decoration: none;
+      font-size: .9rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.06);
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+
+    .btn.primary {
+      background: linear-gradient(180deg, #7ff5ff, #3fd9ec);
+      color: #11243d;
+      border-color: rgba(135, 248, 255, 0.88);
+      box-shadow: 0 6px 25px rgba(71, 228, 255, 0.28);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    section {
+      padding: 58px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: clamp(1.8rem, 4.2vw, 3.1rem);
+      margin-bottom: 26px;
+      text-transform: uppercase;
+      letter-spacing: .8px;
+    }
+
+    .featured {
+      margin-top: 26px;
+      border: 1px solid var(--panel-line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      backdrop-filter: blur(6px);
+      padding: clamp(16px, 2.6vw, 28px);
+      display: grid;
+      grid-template-columns: 1fr 1.05fr 1fr;
+      gap: 18px;
+      align-items: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, .3);
+    }
+
+    .feature-copy h3,
+    .feature-stats h3 {
+      font-size: 2rem;
+      line-height: 1;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    .feature-copy p,
+    .feature-stats p {
+      line-height: 1.62;
+      color: var(--muted);
+    }
+
+    .feature-copy,
+    .feature-stats {
+      border: 1px solid var(--panel-line);
+      border-radius: 16px;
+      background: var(--surface-soft);
+      padding: 16px;
+    }
+
+    .feature-visual {
+      min-height: 420px;
+      border-radius: 20px;
+      perspective: 1200px;
+    }
+
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      min-height: 420px;
+      transition: transform .65s ease;
+      transform-style: preserve-3d;
+    }
+
+    .feature-visual:hover .flip-inner,
+    .feature-visual:focus-within .flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      border: 1px solid rgba(151, 237, 255, 0.34);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      overflow: hidden;
+      box-shadow: inset 0 -70px 90px rgba(6, 13, 26, 0.75);
+    }
+
+    .flip-front {
+      background:
+        radial-gradient(circle at 50% 18%, rgba(182, 250, 255, 0.52), rgba(182, 250, 255, 0) 40%),
+        linear-gradient(180deg, #236787 0%, #102b4a 65%, #0c1f39 100%);
+      display: grid;
+      align-content: end;
+      justify-items: center;
+      padding: 14px;
+      gap: 8px;
+    }
+
+    .flip-front img {
+      width: min(88%, 320px);
+      height: clamp(250px, 48vh, 330px);
+      object-fit: contain;
+      object-position: center top;
+      border-radius: 16px;
+      border: 1px solid rgba(199, 244, 255, 0.45);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, .35);
+      background: rgba(7, 21, 40, 0.68);
+      padding: 6px;
+    }
+
+    .flip-front strong {
+      font-size: 1.25rem;
+      letter-spacing: .8px;
+    }
+
+    .flip-front small {
+      color: #c5e6f7;
+      font-size: .8rem;
+      margin-bottom: 4px;
+    }
+
+    .flip-back {
+      transform: rotateY(180deg);
+      background:
+        radial-gradient(circle at 50% 18%, rgba(182, 250, 255, 0.35), rgba(182, 250, 255, 0) 44%),
+        linear-gradient(180deg, #1e5775 0%, #112f4e 65%, #0c1f39 100%);
+      padding: 16px;
+      display: grid;
+      align-content: center;
+    }
+
+    .lang-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .lang-item {
+      border: 1px solid rgba(183, 239, 255, 0.34);
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(16, 45, 76, 0.88), rgba(8, 30, 56, 0.92));
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 58px;
+    }
+
+    .lang-item img {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .35));
+    }
+
+    .lang-item span {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #eef7ff;
+      letter-spacing: 0.2px;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
+    }
+
+    @media (hover: none) {
+      .feature-visual .flip-inner {
+        transform: none !important;
+      }
+    }
+
+    .stat {
+      padding: 10px 0;
+      border-top: 1px solid rgba(203, 236, 255, 0.24);
+    }
+
+    .stat:first-of-type {
+      border-top: 0;
+    }
+
+    .stat strong {
+      color: var(--stat-title);
+      font-size: 1.08rem;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .stat p {
+      color: var(--stat-body);
+    }
+
+    .contact {
+      margin-top: 8px;
+      border: 1px solid rgba(156, 232, 255, 0.2);
+      border-radius: 20px;
+      background: var(--surface);
+      padding: clamp(18px, 2.8vw, 34px);
+    }
+
+    .projects,
+    .social {
+      margin-top: 8px;
+      border: 1px solid rgba(156, 232, 255, 0.2);
+      border-radius: 20px;
+      background: var(--surface);
+      padding: clamp(18px, 2.8vw, 34px);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.7rem, 4vw, 2.6rem);
+      text-transform: uppercase;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .impact-strip {
+      margin-top: 8px;
+      border: 1px solid rgba(156, 232, 255, 0.2);
+      border-radius: 20px;
+      background: var(--surface);
+      padding: 18px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .impact-card {
+      border: 1px solid rgba(170, 235, 255, 0.24);
+      background: var(--surface-soft);
+      border-radius: 14px;
+      padding: 14px;
+      display: grid;
+      gap: 4px;
+    }
+
+    .impact-card strong {
+      font-size: 1.8rem;
+      color: var(--text);
+    }
+
+    .impact-card span {
+      font-size: .9rem;
+      color: var(--muted);
+    }
+
+    .stack {
+      margin-top: 8px;
+      border: 1px solid rgba(156, 232, 255, 0.2);
+      border-radius: 20px;
+      background: var(--surface);
+      padding: clamp(18px, 2.8vw, 34px);
+    }
+
+    .stack-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .stack-group {
+      border: 1px solid rgba(170, 235, 255, 0.24);
+      background: var(--surface-soft);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .stack-group h3 {
+      font-size: 1rem;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .stack-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .stack-tags span {
+      border: 1px solid rgba(170, 235, 255, 0.34);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .project-card {
+      border: 1px solid rgba(170, 235, 255, 0.24);
+      background: var(--surface-soft);
+      border-radius: 14px;
+      padding: 14px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .project-card h3 {
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .project-card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      min-height: 62px;
+    }
+
+    .project-highlights {
+      list-style: none;
+      display: grid;
+      gap: 4px;
+      margin-top: 2px;
+    }
+
+    .project-highlights li {
+      color: var(--muted);
+      font-size: 0.84rem;
+      line-height: 1.45;
+    }
+
+    .project-meta {
+      color: #d7f5ff;
+      font-size: 0.82rem;
+      opacity: 0.9;
+    }
+
+    .project-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .project-links a {
+      text-decoration: none;
+      color: var(--text);
+      border: 1px solid rgba(170, 235, 255, 0.34);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 0.8rem;
+    }
+
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .social-card {
+      border: 1px solid rgba(170, 235, 255, 0.24);
+      background: var(--surface-soft);
+      border-radius: 14px;
+      padding: 14px;
+      text-decoration: none;
+      color: var(--text);
+      display: grid;
+      gap: 6px;
+      transition: border-color .18s ease, transform .18s ease;
+    }
+
+    .social-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .social-top img {
+      width: 22px;
+      height: 22px;
+      object-fit: contain;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 6px;
+      padding: 2px;
+    }
+
+    .social-card:hover {
+      border-color: rgba(120, 240, 255, 0.8);
+      transform: translateY(-2px);
+    }
+
+    .social-card strong {
+      font-size: 1rem;
+    }
+
+    .social-card span {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .contact h2 {
+      text-align: center;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+
+    .form {
+      display: grid;
+      gap: 12px;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    input,
+    textarea {
+      border: 1px solid var(--input-line);
+      border-radius: 14px;
+      background: var(--input-bg);
+      color: var(--text);
+      padding: 15px 16px;
+      font: inherit;
+      outline: none;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: rgba(128, 238, 255, 0.82);
+      box-shadow: 0 0 0 3px rgba(90, 230, 255, 0.15);
+    }
+
+    textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    @media (max-width: 1080px) {
+      .featured {
+        grid-template-columns: 1fr;
+      }
+
+      .project-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .impact-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .stack-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .social-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 760px) {
+      .links {
+        display: none;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .hero-actions {
+        width: 100%;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+        text-align: center;
+      }
+
+      .project-grid,
+      .social-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="wrap nav">
+      <div class="brand">Parth<span>/Portfolio</span></div>
+      <ul class="links">
+        <li><a class="active" href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#stack">Stack</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#social">Social</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-right">
+        <button class="theme-toggle" id="themeToggle" type="button">Light Mode</button>
+        <a class="chip" href="#contact">For more info</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="wrap" id="home">
+    <section class="hero">
+      <small>Now Live</small>
+      <h1>Introducing<br />My Portfolio</h1>
+      <p class="hero-value">Full-Stack Developer building production-ready web apps with React, Node.js, and AI-powered workflows.</p>
+      <p>
+        Full stack developer portfolio with modern UI, clean architecture, and strong
+        frontend-backend delivery.
+      </p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#about">Description</a>
+        <a class="btn" href="#projects">View Projects</a>
+      </div>
+    </section>
+  </main>
+
+  <section class="wrap">
+    <div class="impact-strip">
+      <article class="impact-card">
+        <strong>10+</strong>
+        <span>Projects Built & Deployed</span>
+      </article>
+      <article class="impact-card">
+        <strong>2</strong>
+        <span>Live Production Platforms</span>
+      </article>
+      <article class="impact-card">
+        <strong>100%</strong>
+        <span>Mobile-Responsive Delivery Focus</span>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap" id="about-section">
+    <div class="featured" id="about">
+      <div class="feature-copy">
+        <h3>About Me</h3>
+        <p>
+          I create frontend and full-stack products with performance, visual clarity, and strong
+          UX foundations. This portfolio theme blends game storytelling with modern web design.
+        </p>
+        <p style="margin-top:12px;">Read more about my process, code quality standards, and product mindset.</p>
+      </div>
+
+      <div class="feature-visual" tabindex="0" aria-label="Profile card">
+        <div class="flip-inner">
+          <div class="flip-face flip-front">
+            <img src="image/Parth.png" alt="Parth Kudekar" />
+            <strong>PARTH KUDEKAR</strong>
+            <small>Hover card to view language logos</small>
+          </div>
+
+          <div class="flip-face flip-back">
+            <div class="lang-grid">
+              <div class="lang-item">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5 logo" />
+                <span>HTML5</span>
+              </div>
+              <div class="lang-item">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3 logo" />
+                <span>CSS3</span>
+              </div>
+              <div class="lang-item">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript logo" />
+                <span>JavaScript</span>
+              </div>
+              <div class="lang-item">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React logo" />
+                <span>React</span>
+              </div>
+              <div class="lang-item">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js logo" />
+                <span>Node.js</span>
+              </div>
+              <div class="lang-item">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python logo" />
+                <span>Python</span>
+              </div>
+              <div class="lang-item">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java logo" />
+                <span>Java</span>
+              </div>
+              <div class="lang-item">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" alt="MongoDB logo" />
+                <span>MongoDB</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="feature-stats">
+        <h3>Skills</h3>
+        <div class="stat"><strong>React + Next.js</strong><p>Building scalable interfaces and reusable components.</p></div>
+        <div class="stat"><strong>Node + APIs</strong><p>Designing backend services, auth flow, and integrations.</p></div>
+        <div class="stat"><strong>UI Engineering</strong><p>Animations, interactivity, and polished responsive layout.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="stack">
+    <div class="stack">
+      <div class="section-head">
+        <h2>Tech Stack</h2>
+        <p>Grouped by current strength and usage</p>
+      </div>
+      <div class="stack-grid">
+        <article class="stack-group">
+          <h3>Strong</h3>
+          <div class="stack-tags">
+            <span>React</span><span>JavaScript</span><span>HTML5</span><span>CSS3</span><span>Node.js</span>
+          </div>
+        </article>
+        <article class="stack-group">
+          <h3>Working</h3>
+          <div class="stack-tags">
+            <span>Next.js</span><span>Express</span><span>MongoDB</span><span>REST APIs</span><span>Git</span>
+          </div>
+        </article>
+        <article class="stack-group">
+          <h3>Learning / Exploring</h3>
+          <div class="stack-tags">
+            <span>TypeScript</span><span>System Design</span><span>AI Integrations</span><span>Testing</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="projects">
+    <div class="projects">
+      <div class="section-head">
+        <h2>GitHub Projects</h2>
+        <p id="repoStatus">Showing featured projects</p>
+      </div>
+
+      <div class="project-grid" id="projectGrid">
+        <article class="project-card">
+          <h3>YTP Events</h3>
+          <p>Event platform website focused on event discovery, bookings, and smooth user flow.</p>
+          <ul class="project-highlights">
+            <li>Problem: fragmented event discovery and booking process.</li>
+            <li>Role: built frontend flow and deployment pipeline.</li>
+            <li>Outcome: production-ready platform with cleaner UX.</li>
+          </ul>
+          <div class="project-meta">Web App • Production Deployment</div>
+          <div class="project-links">
+            <a href="https://ytp-events-production.up.railway.app/" target="_blank" rel="noopener noreferrer">Live</a>
+            <a href="#" target="_blank" rel="noopener noreferrer">Code</a>
+            <a href="https://ytp-events-production.up.railway.app/" target="_blank" rel="noopener noreferrer">Case Study</a>
+          </div>
+        </article>
+        <article class="project-card">
+          <h3>My AI Trip Planner</h3>
+          <p>AI-powered trip planning experience to generate travel plans and itineraries.</p>
+          <ul class="project-highlights">
+            <li>Problem: trip planning takes too much manual research.</li>
+            <li>Role: designed planner flow and AI-driven trip output.</li>
+            <li>Outcome: faster itinerary generation for end users.</li>
+          </ul>
+          <div class="project-meta">AI Product • Travel Planner</div>
+          <div class="project-links">
+            <a href="https://myaitripplanner.in/" target="_blank" rel="noopener noreferrer">Live</a>
+            <a href="#" target="_blank" rel="noopener noreferrer">Code</a>
+            <a href="https://myaitripplanner.in/" target="_blank" rel="noopener noreferrer">Case Study</a>
+          </div>
+        </article>
+        <article class="project-card">
+          <h3>E-Commerce Frontend</h3>
+          <p>Modern product listing and cart flow with clean reusable components.</p>
+          <ul class="project-highlights">
+            <li>Problem: inconsistent shopping UI and poor conversion flow.</li>
+            <li>Role: built reusable frontend components and cart logic.</li>
+            <li>Outcome: cleaner purchase path and better UI consistency.</li>
+          </ul>
+          <div class="project-meta">React • Vite • Tailwind</div>
+          <div class="project-links">
+            <a href="#" target="_blank" rel="noopener noreferrer">Live</a>
+            <a href="#" target="_blank" rel="noopener noreferrer">Code</a>
+            <a href="#" target="_blank" rel="noopener noreferrer">Case Study</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="social">
+    <div class="social">
+      <div class="section-head">
+        <h2>Social Media</h2>
+        <p>Connect with me</p>
+      </div>
+
+      <div class="social-grid">
+        <a class="social-card" href="https://github.com/designerparth-ui" target="_blank" rel="noopener noreferrer">
+          <div class="social-top">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub logo" />
+            <strong>GitHub</strong>
+          </div>
+          <span>@designerparth-ui</span>
+        </a>
+        <a class="social-card" href="https://www.linkedin.com/in/parth-kudekar-0646a2387/" target="_blank" rel="noopener noreferrer">
+          <div class="social-top">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg" alt="LinkedIn logo" />
+            <strong>LinkedIn</strong>
+          </div>
+          <span>Parth-Kudekar</span>
+        </a>
+        <a class="social-card" href="https://www.youtube.com/@Parth_Kudekar" target="_blank" rel="noopener noreferrer">
+          <div class="social-top">
+            <img src="https://cdn.simpleicons.org/youtube/FF0000" alt="YouTube logo" />
+            <strong>YouTube</strong>
+          </div>
+          <span>@Parth_Kudekar</span>
+        </a>
+        <a class="social-card" href="https://www.instagram.com/parth_kudekar/" target="_blank" rel="noopener noreferrer">
+          <div class="social-top">
+            <img src="https://cdn.simpleicons.org/instagram/E4405F" alt="Instagram logo" />
+            <strong>Instagram</strong>
+          </div>
+          <span>@parth_kudekar</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="contact">
+    <div class="contact">
+      <h2>Let's Have A Chat</h2>
+      <form class="form" onsubmit="event.preventDefault(); alert('Message submitted.');">
+        <input type="text" placeholder="YOUR NAME" required />
+        <input type="email" placeholder="EMAIL ADDRESS" required />
+        <textarea placeholder="WRITE YOUR MESSAGE" required></textarea>
+        <button class="btn primary" type="submit">Submit</button>
+      </form>
+    </div>
+  </section>
+
+  <script>
+    const rootEl = document.documentElement;
+    const themeToggle = document.getElementById("themeToggle");
+    const savedTheme = localStorage.getItem("theme");
+
+    if (savedTheme === "light") {
+      rootEl.setAttribute("data-theme", "light");
+      themeToggle.textContent = "Dark Mode";
+    }
+
+    themeToggle.addEventListener("click", () => {
+      const isLight = rootEl.getAttribute("data-theme") === "light";
+      if (isLight) {
+        rootEl.removeAttribute("data-theme");
+        localStorage.setItem("theme", "dark");
+        themeToggle.textContent = "Light Mode";
+      } else {
+        rootEl.setAttribute("data-theme", "light");
+        localStorage.setItem("theme", "light");
+        themeToggle.textContent = "Dark Mode";
+      }
+    });
+
+    const GITHUB_USERNAME = "your-github-username";
+    const githubSocialLink = document.querySelector('a.social-card[href*="github.com/"]');
+    const detectedUsername = githubSocialLink
+      ? (githubSocialLink.getAttribute("href").match(/github\.com\/([^/?#]+)/) || [])[1]
+      : "";
+    const resolvedGitHubUsername =
+      GITHUB_USERNAME && GITHUB_USERNAME !== "your-github-username"
+        ? GITHUB_USERNAME
+        : detectedUsername;
+    const repoStatus = document.getElementById("repoStatus");
+    const projectGrid = document.getElementById("projectGrid");
+
+    async function loadGitHubProjects() {
+      if (!resolvedGitHubUsername || resolvedGitHubUsername === "your-github-username") {
+        repoStatus.textContent = "Update GitHub username in social link or script to load repositories";
+        return;
+      }
+
+      try {
+        const response = await fetch(`https://api.github.com/users/${resolvedGitHubUsername}/repos?sort=updated&per_page=6`);
+        if (!response.ok) throw new Error("GitHub API error");
+
+        const repos = await response.json();
+        const filtered = repos.filter((repo) => !repo.fork).slice(0, 6);
+        const liveOverrides = {
+          "YTP-Events": "https://ytp-events-production.up.railway.app/",
+          "MyAiTripPlanner": "https://myaitripplanner.in/",
+          "myaitripplanner": "https://myaitripplanner.in/"
+        };
+        if (!filtered.length) {
+          repoStatus.textContent = "No public repositories found";
+          return;
+        }
+
+        projectGrid.innerHTML = filtered.map((repo) => `
+          <article class="project-card">
+            <h3>${repo.name}</h3>
+            <p>${repo.description || "No description added yet."}</p>
+            <ul class="project-highlights">
+              <li>Problem: ${repo.description || "Repository description not added yet."}</li>
+              <li>Role: Designed and developed implementation.</li>
+              <li>Outcome: Public codebase with iterative improvements.</li>
+            </ul>
+            <div class="project-meta">${repo.language || "Multi-language"} • ★ ${repo.stargazers_count}</div>
+            <div class="project-links">
+              <a href="${repo.html_url}" target="_blank" rel="noopener noreferrer">Code</a>
+              <a href="${liveOverrides[repo.name] || repo.homepage || repo.html_url}" target="_blank" rel="noopener noreferrer">Live</a>
+              <a href="${repo.html_url}#readme" target="_blank" rel="noopener noreferrer">Case Study</a>
+            </div>
+          </article>
+        `).join("");
+        repoStatus.textContent = `Loaded latest repositories from @${resolvedGitHubUsername}`;
+      } catch (error) {
+        repoStatus.textContent = "Could not load GitHub API. Showing manual project cards.";
+      }
+    }
+
+    loadGitHubProjects();
+  </script>
+</body>
+</html>
